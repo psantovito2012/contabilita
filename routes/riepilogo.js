@@ -10,7 +10,8 @@ console.log('Sono in statistiche')
 router.get('/', async function (req,res) {
 	const conn = mysql.createConnection( db.credenziali);
 
-	let qSelectTrim='SELECT distinct DATE_FORMAT(dt_date,"%d/%m/%Y") as DataT from riepilogo order by dt_date';
+///	let qSelectTrim='SELECT distinct DATE_FORMAT(dt_date,"%d/%m/%Y") as DataT from riepilogo order by dt_date'; prima di tibicloud
+	let qSelectTrim='SELECT DATE_FORMAT(dt_date, "%d/%m/%Y") as DataT FROM riepilogo GROUP BY DataT ORDER BY MIN(dt_date)';
 
 
 	// ESTRAGGO LE RIGHE
@@ -28,7 +29,8 @@ router.get('/', async function (req,res) {
 
 router.post('/',async function (req,res) {
 	const conn = mysql.createConnection( db.credenziali);
-	let qSelectTrim='SELECT distinct DATE_FORMAT(dt_date,"%d/%m/%Y") as DataT from riepilogo order by dt_date';
+///	let qSelectTrim='SELECT distinct DATE_FORMAT(dt_date,"%d/%m/%Y") as DataT from riepilogo order by dt_date'; prima di tibicloud
+	let qSelectTrim='SELECT DATE_FORMAT(dt_date, "%d/%m/%Y") as DataT FROM riepilogo GROUP BY DataT ORDER BY MIN(dt_date)';
 
 
 	// ESTRAGGO LE RIGHE

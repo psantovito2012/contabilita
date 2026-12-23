@@ -72,20 +72,28 @@ router.get('/categoria/:catID', async (req,res) => {
 	conn.query('SELECT ID_CAT,MONEYMAP FROM CATEGORIE UNION SELECT 0," <Non definito>" FROM dual order by MONEYMAP',(err,result_cat)=>{
 
 		/// calcolo la STATISTICA PER CATEGORIA
-		let qSelect='SELECT concat(YEAR(DT_DATE),"-", QUARTER(dt_date)) as trimestre, \
-				CONCAT("€ ", REPLACE(FORMAT(abs(SUM(imp_u)),0),",",".") , "," , SUBSTRING_INDEX(FORMAT(abs(SUM(imp_u)),2),".",-1)) AS uscite \
-				FROM movimenti  where moneymap= "' + combocat + '"	GROUP BY YEAR(DT_DATE),QUARTER(dt_date) ORDER BY YEAR(DT_DATE), QUARTER(dt_date)';
+///		let qSelect='SELECT concat(YEAR(DT_DATE),"-", QUARTER(dt_date)) as trimestre, \
+///				CONCAT("€ ", REPLACE(FORMAT(abs(SUM(imp_u)),0),",",".") , "," , SUBSTRING_INDEX(FORMAT(abs(SUM(imp_u)),2),".",-1)) AS uscite \
+///				FROM movimenti  where moneymap= "' + combocat + '"	GROUP BY YEAR(DT_DATE),QUARTER(dt_date) ORDER BY YEAR(DT_DATE), QUARTER(dt_date)';  prima di TibiCloud
 
-		console.log('STAT x categoria !! ' + qSelect)
-		conn.query(qSelect, async (err,result)=>{
-			data = {
-				rows : result,
-				cats : result_cat,
-				cat_sel : combocat
-			}
-			// Send data to view
-			res.render('statCat',data);
-		});
+		let qSelect = 'SELECT CONCAT(YEAR(dt_date), "-", QUARTER(dt_date)) AS trimestre, \
+				CONCAT("€ ", REPLACE(FORMAT(ABS(SUM(imp_u)), 0), ",", "."), ",", SUBSTRING_INDEX(FORMAT(ABS(SUM(imp_u)), 2), ".", -1)) AS uscite \
+				FROM movimenti WHERE moneymap = "' + combocat + '"  GROUP BY trimestre  ORDER BY trimestre';
+
+			console.log('STAT x categoria !! ' + qSelect)
+			conn.query(qSelect, async (err,result)=>{
+			if (err) {
+				console.error("Errore SQL:", err);
+				return res.status(500).send(err.message);
+					}
+				data = {
+					rows : result,
+					cats : result_cat,
+					cat_sel : combocat
+				}
+				// Send data to view
+				res.render('statCat',data);
+			});
 	});
 });
 
@@ -139,7 +147,7 @@ router.post('/categoria', async (req,res) => {
 		/// calcolo la STATISTICA PER CATEGORIA
 		let qSelect='SELECT concat(YEAR(DT_DATE),"-", QUARTER(dt_date)) as trimestre, \
 				CONCAT("€ ", REPLACE(FORMAT(abs(SUM(imp_u)),0),",",".") , "," , SUBSTRING_INDEX(FORMAT(abs(SUM(imp_u)),2),".",-1)) AS uscite \
-				FROM movimenti  where moneymap= "' + combocat + '"	GROUP BY YEAR(DT_DATE),QUARTER(dt_date) ORDER BY YEAR(DT_DATE), QUARTER(dt_date)';
+				FROM movimenti  where moneymap= "' + combocat + '"	GROUP BY trimestre  ORDER BY trimestre'; ///ORDER BY YEAR(DT_DATE), QUARTER(dt_date)';
 
 		console.log('STAT x categoria !! ' + qSelect)
 		conn.query(qSelect, async (err,result)=>{
