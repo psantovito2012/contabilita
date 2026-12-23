@@ -1,0 +1,57 @@
+extends layout
+block content 
+	h1 Dati Contabili - Home page
+	a.col(href='/') Torna al Menù
+
+
+	.border.border-danger.p-4
+		form(method="POST", action="/appdb/movimenti")
+			.row.mt-2.gy-3
+				.col-1.mb-1
+					label(for='datada') Da
+				.col-2.mb-1
+					input#datada.form-control(type='text',name='dadada', placeholder='__/__/____')
+				.col-1.mb-1
+					label(for='dataA') a 
+				.col-2.mb-1
+					input#dataA.form-control(type='text', name='dadaA', placeholder='__/__/____')
+				.col-1.mb-1
+					b.label(for="combocat") Categorie: 
+				.col-3.mb-1
+					select#combocat.form-select(name="combocat")
+						option(value="") 
+						each catriga in data.cats
+							option(value=catriga.MONEYMAP selected=data.queryS === catriga.MONEYMAP) #{catriga.MONEYMAP}
+				.col-2.mb-1
+					button.btn.btn-primary(type="submit") CERCA
+	case currentPage
+		when 1
+			.mt-1
+			.border.border-success.p-1
+				.row.mt-1.gy-2
+					.col
+						p='ENTRATE TOTALI : ' + Math.abs(data.stat[0])
+					.col
+						p='USCITE TOTALI : ' + Math.abs(data.stat[1])
+	.container
+		.mt-3
+		each riga, i in data.rows
+			.row.mt-1.gy-1
+				a.col(href='/appdb/dettaglioMOV/' + riga.ID + data.queryS)=riga.dt_date.toLocaleDateString()
+				.col
+					p=riga.imp_e
+				.col
+					p=Math.abs(riga.imp_u)
+				.col
+					p=riga.moneymap
+				.col-7
+					a=riga.des_imp
+		ul.pagination.pagination-md
+			each rigaPage, i in data.pages
+				case rigaPage.pg
+					when currentPage
+						li.page-item.active
+							a.page-link(href='/appdb/movimenti/' + rigaPage.pg + data.queryS) #{rigaPage.lbl}
+					default
+						li.page-item
+							a.page-link(href='/appdb/movimenti/' + rigaPage.pg + data.queryS) #{rigaPage.lbl}

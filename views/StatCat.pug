@@ -1,0 +1,46 @@
+extends layout
+block content 
+	nav.navbar.navbar-expand-lg.navbar-light(style="background-color: #e3f2fd;")
+		.container-fluid
+			a.navbar-brand(href='#') EVVIVA!!
+			button.navbar-toggler(type='button' data-bs-toggle='collapse' data-bs-target='#navbarNav' aria-controls='navbarNav' aria-expanded='false' aria-label='Toggle navigation')
+				span.navbar-toggler-icon
+			#navbarNav.collapse.navbar-collapse
+				ul.navbar-nav
+					li.nav-item
+						a.nav-link.active(aria-current='page' href='/') Home
+					li.nav-item
+						a.nav-link(href='/statistiche') Stat. di base
+					li.nav-item
+						a.nav-link(href='/statistiche/base') Stat. dettaglio
+					li.nav-item
+						a.nav-link(href='/statistiche/categoria') Stat. categoria
+
+	h1 Statistiche per Categoria #{data.cat_sel}
+	hr
+	.border.border-danger.p-4
+		form(method="POST", action="/statistiche/categoria")
+			.row.g-3
+				.col-md-3
+					label.form-label(for='combocat') Categorie: 
+					select#combocat.form-select(name="combocat")
+						option(value="") 
+						each catriga in data.cats
+							option(value=catriga.MONEYMAP selected=data.cat_sel === catriga.MONEYMAP) #{catriga.MONEYMAP}
+				.col-md-1
+					label.form-label(for='bottone')  .
+					button.btn.btn-primary(type="submit") CALCOLA
+
+	.container
+		table.table.table-striped.table-hover(style="width:50%")
+			thead
+				tr
+					th(scope='col') TRIMESTRE
+					th(scope='col')  USCITE
+				tbody
+					each riga, i in data.rows
+						tr
+							th(scope='row') 
+								a(href='/appdb/movimenti/1?MONEYMAP='+data.cat_sel+'&ANNO='+riga.trimestre.substr(0,4)+'&TRIMESTRE='+riga.trimestre.substr(5,1)) #{riga.trimestre}
+							td(style='text-align: right') #{riga.uscite}
+

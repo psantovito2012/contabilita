@@ -1,0 +1,36 @@
+extends layout
+block content 
+	h1 Dati Contabili - Home page
+
+	.border.border-danger.p-4
+		form(method="POST", action="/appdb")
+			.row.mt-2.gy-3
+				.col-1.mb-1
+					label(for='datada') Da
+				.col-2.mb-1
+					input#datada.form-control(type='text',name='dadada', placeholder='__/__/____')
+				.col-1.mb-1
+					label.active(for='dataA') a 
+				.col-2.mb-1
+					input#dataA.form-control(type='text', name='dadaA', placeholder='__/__/____')
+				.col-1.mb-1
+					b.label(for="combocat") Categorie: 
+				.col-3.mb-1
+					select#combocat.form-select(name="combocat")
+						option(value="") 
+						each catriga, i in result2.cats
+							option(value=catriga.MONEYMAP) #{catriga.MONEYMAP}
+				.col-2.mb-1
+					button.btn.btn-primary(type="submit") CERCA
+	.container
+		each riga, i in result.rows
+			.row.mt-1.gy-1
+				a.col(href='/appdb/'+riga.ID)=riga.dt_date.toLocaleDateString()
+				.col
+					p=riga.imp_e
+				.col
+					p=riga.imp_u
+				.col
+					p=riga.moneymap
+				.col-7
+					a=riga.des_imp

@@ -1,0 +1,90 @@
+extends layout
+block content
+	script(src='https://code.jquery.com/jquery-3.6.0.js')
+	nav.navbar.navbar-expand-lg.navbar-light(style="background-color: #e3f2fd;")
+		.container-fluid
+			a.navbar-brand(href='#') EVVIVA!!
+			button.navbar-toggler(type='button' data-bs-toggle='collapse' data-bs-target='#navbarNav' aria-controls='navbarNav' aria-expanded='false' aria-label='Toggle navigation')
+				span.navbar-toggler-icon
+			#navbarNav.collapse.navbar-collapse
+				ul.navbar-nav
+					li.nav-item
+						a.nav-link.active(aria-current='page' href='/') Home
+					li.nav-item
+						a.nav-link(href='/statistiche') Stat. di base
+					li.nav-item
+						a.nav-link(href='/statistiche/base') Stat. dettaglio
+					li.nav-item
+						a.nav-link(href='/statistiche/categoria') Stat. categoria
+
+	h1 Statistiche e Report
+	hr
+	.container
+		table.table.table-striped.table-hover(style="width:75%; margin-left: auto; margin-right: auto")
+			thead
+				tr
+					th(scope='col') TRIMESTRE
+					th(scope='col', style='text-align: right')  ENTRATE
+					th(scope='col', style='text-align: right') USCITE
+					th(scope='col', style='text-align: right')  SALDO
+					th(scope='col', style='text-align: right')  ACCANTONAMENTO
+					th(scope='col', style='text-align: right')  SALDO NETTO
+				tbody
+					each riga, i in data.rows
+						tr
+							th(scope='row') #{riga.anno+'-'}  #{riga.trimestre}
+							td(style='text-align: right') #{riga.entrate}
+							td(style='text-align: right') #{riga.uscite}
+							if riga.saldo.substr(2,1)=='-'
+								td(style='text-align: center',) #{riga.saldo}
+							else
+								td(style='text-align: right') #{riga.saldo}
+							td(style='text-align: right') #{riga.accantonamento}
+							if riga.netto.substr(2,1)=='-'
+								td(style='text-align: center') #{riga.netto}
+							else
+								td(style='text-align: right') #{riga.netto}
+
+	.intestazione.text-center.p-3
+		hr
+		hr
+		hr
+		h2(style="color:Tomato;font-weight: bold")  Statistiche x Anno (fatto con API PYTHON!!)
+		p1(style="color:Tomato;font-style: italic;")  Attivare con il comando "flask run" su C:\Users\Utente\OneDrive\Documenti\Python\api_framework_flask
+		br
+		p1(style="color:Tomato;font-style: italic;")  [risponde su http://127.0.0.1:5000/per_anno]
+		hr
+
+	table.table.table-striped.table-hover(style="width:55%;margin-left: auto; margin-right: auto")#my_table
+		thead
+			tr
+				th(scope='col') ANNO
+				th(scope='col', style='text-align: right') ENTRATE
+				th(scope='col', style='text-align: right') USCITE
+				th(scope='col', style='text-align: right') GUADAGNO
+		tbody
+	script.
+		function euro(n) {
+			n = parseFloat(n);
+			return '€ ' + n.toLocaleString("it-IT",{minimumFractionDigits: 2,maximumFractionDigits: 2});    
+		}
+		$(document).ready(
+		  function(){
+		  $.get("http://127.0.0.1:5000/per_anno",
+		  function(data)
+			{
+			  $.each(data, function(key, value)
+				{
+				var tdAnno = '<td>' + value.Anno + '</td>';
+				var tdEntrate = '<td style="text-align: right">' + euro(value.Entrate) + '</td>';
+				var tdUscite = '<td style="text-align: right">'  + euro(value.Uscite) + '</td>';
+				if (value.Guadagno>0)
+					var tdGuadagno = '<td style="text-align: right">' + euro(value.Guadagno) + '</td>';
+				else
+					var tdGuadagno = '<td style="text-align: right; color: Tomato; font-weight: bold">' + euro(value.Guadagno) + '</td>';
+				$('#my_table').append('<tr>' + tdAnno + tdEntrate + tdUscite + tdGuadagno + '</tr>')
+				}
+			  );
+			}
+		  );
+		});

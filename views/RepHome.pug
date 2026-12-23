@@ -1,0 +1,97 @@
+doctype html
+head
+	title Lezione node express
+	script(src='https://code.jquery.com/jquery-3.6.0.js')
+	link(href='https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css' rel='stylesheet')
+	link(href='style.css' rel='stylesheet')
+	style.
+		#centrale
+		{
+			width: 50%;
+			margin: auto;
+			margin-top: 20px;
+			text-align: center;
+		}
+		select
+		{
+			background-color: white;
+			width: 60%;
+			color: #F28918;
+			margin-top: 5px;
+			padding: 10px;
+			font-size: 20px;
+			border-radius: 5px
+		}
+
+block content 
+	nav.navbar.navbar-expand-lg.navbar-light(style="background-color: #e3f2fd;")
+		.container-fluid
+			a.navbar-brand(href='#') Grafici : 
+			button.navbar-toggler(type='button' data-bs-toggle='collapse' data-bs-target='#navbarNav' aria-controls='navbarNav' aria-expanded='false' aria-label='Toggle navigation')
+				span.navbar-toggler-icon
+			#navbarNav.collapse.navbar-collapse
+				ul.navbar-nav
+					li.nav-item
+						a.nav-link.active(aria-current='page' href='/') Home
+					li.nav-item
+						a.nav-link.active(aria-current='page' href='/grafici') Per categoria
+					li.nav-item
+						a.nav-link.active(aria-current='page' href='/grafici/RepTotali') Totali
+					li.nav-item
+						a.nav-link.active(aria-current='page' href='/grafici/RepAndamento') Andamento
+
+.intestazione.text-center.p-3
+	h2  HOMEPAGE dei GRAFICI
+
+#centrale
+	select#categorie
+	br
+	select#trimestre
+#chartDiv(style='width:50%; height:300px; margin:0 auto;')
+
+script.
+	select_categorie=$("#categorie");
+	select_trimestre=$("#trimestre");
+
+	function azzeraTrimestre()
+		{
+			select_trimestre.empty();
+			select_trimestre.append('<option value=0> -- Selezionare il trimestre --</option>');
+		}
+
+	function caricaTrimestre()
+		{
+			categoria_id=$("#categorie option:selected").attr("value");
+			if (categoria_id==0)
+				azzeraTrimestre();
+			else
+				$.get("http://localhost:5000/service/categoria/"+categoria_id,function(data)
+					{
+					azzeraTrimestre();
+					let serie = [];
+					$.each(data, function(key, value)
+						{
+							select_trimestre.append("<option value="+value.trimestre+">"+"( "+value.trimestre+" ) " + value.uscite+"</option>");
+							serie.push({x: value.trimestre, y: parseInt(value.uscite)});
+						});
+					JSC.Chart('chartDiv', {
+						type: 'vertical column',
+						series: [{points: serie}]
+					});
+					}
+				);
+		}
+
+	$(document).ready(
+		function(){	$.get( "http://localhost:5000/service/categoria",  function(data)
+			{const jsonStr = JSON.stringify(data);
+			$.each(	data, function(key, value)
+				{
+					select_categorie.append('<option value='+value.ID_CAT+'>'+value.MONEYMAP+'</option>');
+				}
+			);
+			select_categorie.change(caricaTrimestre);
+			}
+		);
+	});
+script(src='https://code.jscharting.com/2.9.0/jscharting.js')

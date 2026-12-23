@@ -1,0 +1,41 @@
+extends layout
+block content 
+	h1 RIEPILOGO - Home page
+	a.col(href='/') Torna al Menù
+
+	.border.border-danger.p-4
+		form.form-inline(method="POST", action="/riepilogo")
+			.form-group.mb-2
+				label(for='trimestre') Trimestre: 
+				select#trimestre.form-select(name="trimestre")
+					option(value="") 
+					each trimriga in data.trimestri
+						option(value=trimriga.DataT ) #{trimriga.DataT}
+			.form-group.mx-sm-3.mb-2
+				input#Totale.form-check-input(type='checkbox' value='')
+				label.form-check-label(for='Totale')
+								| Completo
+			button.btn.btn-primary(type="submit") CERCA
+
+	h1 Riepilogo al 
+	hr
+	.container
+		table.table.table-striped.table-hover(style="width:75%")
+			thead
+				tr
+					th(scope='col') DATA
+					th(scope='col', style='text-align: right') TIPO
+					th(scope='col', style='text-align: right') IMPORTO
+				tbody
+					each riga, i in data.rows
+						tr
+							th(scope='row') #{riga.data}
+							td #{riga.tipo}
+							td(style='text-align: right') #{riga.totale}
+				tfoot
+					each rsum, i in data.sommaT
+						tr
+							th TOTALE
+							td -
+							td(scope='col', style='text-align: right') #{rsum.totale}
+

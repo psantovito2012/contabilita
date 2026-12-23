@@ -1,0 +1,16 @@
+extends layout
+block content 
+	each riga, i in data.rows
+		.mt-4
+			a.btn.btn-primary(href='/appdb/movimenti/1' + data.queryS) Torna alla lista
+			h1 Dati Contabili - Dettaglio Movimento
+			.card(style ="width: 50rem")
+				.card-body
+					span.badge.bg-secondary=riga.moneymap
+					h5.card-title.mt-2='Data movimento  :  ' + riga.dt_date.toLocaleDateString()
+					h6.card-subtitle.mt-2='Importo in Entrata : ' + riga.imp_e
+					h6.card-subtitle.mt-2='Importo in uscita : ' + Math.abs(riga.imp_u)
+					p.card-text.mt-2=rows[0].des_imp
+		.mt-4
+			a.btn.btn-outline-success(href='/appdb/updatemov/' + riga.ID) Modifica
+			

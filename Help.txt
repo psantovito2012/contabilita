@@ -1,0 +1,16 @@
+- prima installare node.js [lanciare node-v20.12.1-x64.msi]
+
+1) npm init
+2) npm install express
+3) creare file index.js
+
+---*** per evitare sempre di tirare giù il server e ritirarlo su
+a) npm install -D nodemon
+b) modificare package.json
+  "scripts": {
+    "start": "node index",
+	"dev": "nodemon index"
+c) npm run dev	
+
+-----*** installare motore di template ****
+4) npm install pug --save

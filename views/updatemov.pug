@@ -1,0 +1,28 @@
+extends layout
+block content 
+	.mt-4
+		h1 Dati Contabili - Aggiorna Movimento
+		.card(style ="width: 50rem")
+			.card-body
+				span.badge.bg-secondary=result.rows[0].moneymap
+				h5.card-title.mt-2='Data movimento  :  ' + result.rows[0].dt_date.toLocaleDateString()
+				h6.card-subtitle.mt-2='Importo in Entrata : ' + Math.abs(result.rows[0].imp_e)
+				h6.card-subtitle.mt-2='Importo in uscita : ' + Math.abs(result.rows[0].imp_u)
+				p.card-text.mt-2=result.rows[0].des_imp
+	.mt-4
+		.div(class="alert alert-dark")
+			h3.id='Sezione di Modifica dei dati'
+	form(method="POST", action='/appdb/updatemov/'+result.rows[0].ID)
+		.mb-4
+			b.label.form-label(for="categoria") Categoria
+			input#categoria.form-control(type=text, name="categoria", placeholder="Categoria Money Map", value=result.rows[0].moneymap) 
+		.mb-4
+		b.label(for="combocat") NUOVA Categorie Money-MAP : 
+		select#combocat.form-select(name="combocat", value=result.rows[0].moneymap)
+			each catriga, i in result2.cats 	
+				option(value=catriga.MONEYMAP, selected=result.rows[0].moneymap === catriga.MONEYMAP ) #{catriga.MONEYMAP}
+		.row.mt-4.mr-5
+			.col-1
+				a.btn.btn-secondary(href='/appdb/dettaglioMOV/'+result.rows[0].ID) Annulla	
+			.col-1
+				button.btn.btn-secondary(type = "submit") SALVA

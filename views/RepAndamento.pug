@@ -1,0 +1,63 @@
+doctype html
+head
+	title Lezione node express
+	script(src='https://code.jquery.com/jquery-3.6.0.js')
+	link(href='https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css' rel='stylesheet')
+	link(href='style.css' rel='stylesheet')
+	style.
+		#centrale
+		{
+			width: 50%;
+			margin: auto;
+			margin-top: 20px;
+			text-align: center;
+		}
+		select
+		{
+			background-color: white;
+			width: 60%;
+			color: #F28918;
+			margin-top: 5px;
+			padding: 10px;
+			font-size: 20px;
+			border-radius: 5px
+		}
+
+block content 
+	nav.navbar.navbar-expand-lg.navbar-light(style="background-color: #e3f2fd;")
+		.container-fluid
+			a.navbar-brand(href='#') Grafici : 
+			button.navbar-toggler(type='button' data-bs-toggle='collapse' data-bs-target='#navbarNav' aria-controls='navbarNav' aria-expanded='false' aria-label='Toggle navigation')
+				span.navbar-toggler-icon
+			#navbarNav.collapse.navbar-collapse
+				ul.navbar-nav
+					li.nav-item
+						a.nav-link.active(aria-current='page' href='/') Home
+					li.nav-item
+						a.nav-link.active(aria-current='page' href='/grafici') Per categoria
+					li.nav-item
+						a.nav-link.active(aria-current='page' href='/grafici/RepTotali') Totali
+					li.nav-item
+						a.nav-link.active(aria-current='page' href='/grafici/RepAndamento') Andamento
+
+.intestazione.text-center.p-3
+	h2  Andamento Patrimonio complessivo
+
+#chartDiv(style='width:75%; height:500px; margin:0 auto;')
+
+script.
+	$(document).ready(
+		function(){	$.get( "http://localhost:5000/service/andamento",  function(data)
+			{
+			let serie_importo = [];
+			$.each(	data, function(key, value)
+				{
+					serie_importo.push({x: value.trimestre, y: parseInt(value.importo)});
+				}
+			);
+			JSC.Chart('chartDiv', {debug: true,defaultSeries: {shape_opacity: 0.3,defaultPoint_marker: {fill: 'white', type: 'circle', outline: { width: 2 }}}, 
+					type: 'area',series: [{name: 'Importo', points: serie_importo}]});
+			}
+		);
+	});
+script(src='https://code.jscharting.com/2.9.0/jscharting.js')
