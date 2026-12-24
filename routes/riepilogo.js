@@ -22,7 +22,7 @@ router.get('/', async function (req,res) {
 			sommaT : {}
 		}
 		// Send data to view
-		res.render('Riepilogo',data);
+		res.render('riepilogo',data);
 		console.log('FINITO Riepilogo!! ')
 	})
 });
@@ -63,7 +63,7 @@ router.post('/',async function (req,res) {
 					sommaT : resultT
 				}
 				// Send data to view
-				res.render('Riepilogo',data);
+				res.render('riepilogo',data);
 			})
 		})
 	})
